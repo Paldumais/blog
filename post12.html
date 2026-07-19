@@ -3,85 +3,46 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Fedora KDE HDR Journey: When My OLED Said Yes But KDE Said No - The Digital Canvas of Paldumais</title>
+
+    <title>Investigating HDR Detection Failure on Fedora KDE with an ASUS OLED Panel - The Digital Canvas of Paldumais</title>
 
     <!-- Metadata for SEO -->
-    <meta name="description" content="My troubleshooting journey enabling HDR on an ASUS OLED laptop with Fedora 44 KDE. EDID showed HDR support, but KDE reported HDR incapable.">
+    <meta name="description" content="My investigation into HDR detection problems on Fedora KDE with an ASUS OLED laptop. EDID reports HDR correctly, but KWin reports HDR incapable.">
+
     <meta name="author" content="Pierre-Alexandre Lévesque Dumais">
 
-    <!-- Canonical URL -->
     <link rel="canonical" href="https://blog.pald.me/post12.html">
 
     <!-- Open Graph -->
-    <meta property="og:title" content="My Fedora KDE HDR Journey: When My OLED Said Yes But KDE Said No">
-    <meta property="og:description" content="Investigating why Fedora KDE could not enable HDR on my ASUS OLED laptop even though the EDID clearly showed HDR10 support.">
+    <meta property="og:title" content="Investigating HDR Detection Failure on Fedora KDE with an ASUS OLED Panel">
+    <meta property="og:description" content="A technical investigation into EDID, DRM, AMDGPU, and KWin HDR detection on Fedora KDE.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://blog.pald.me/post12.html">
     <meta property="og:site_name" content="The Digital Canvas of Paldumais">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-
-    <style>
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(15px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        main.container article.full-post {
-            animation: fadeIn 0.7s ease-out forwards;
-        }
-
-        .full-post a {
-            transition: color 0.3s ease, text-decoration-color 0.3s ease;
-            text-decoration-color: oklch(85% 0.18 200 / 0.5);
-        }
-
-        .full-post a:hover {
-            color: oklch(80% 0.2 230);
-            text-decoration-color: oklch(80% 0.2 230);
-        }
-
-        .full-post h3, .full-post h4 {
-            transition: color 0.3s ease;
-            color: oklch(80% 0.18 200);
-        }
-    </style>
-
-    <!-- Google Analytics (GA4) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-XXXXXXXXXX');
-    </script>
 
 </head>
 
 <body>
 
-<a href="#main-content" class="skip-link">Skip to main content</a>
-
 <header>
 
-    <h1>The Digital Canvas of Paldumais</h1>
+<h1>The Digital Canvas of Paldumais</h1>
 
-    <nav aria-label="Main navigation">
-        <a href="index.html">Home</a>
-        <a href="about.html">About</a>
-        <a href="https://terminal.pald.me/">Fun Terminal</a>
-        <a href="https://terminal.pald.me/codebeat/">CodeBeat</a>
-        <a href="https://terminal.pald.me/impossible-bird-game/">Impossible Bird Game</a>
-    </nav>
+<nav aria-label="Main navigation">
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="https://terminal.pald.me/">Fun Terminal</a>
+<a href="https://terminal.pald.me/codebeat/">CodeBeat</a>
+<a href="https://terminal.pald.me/impossible-bird-game/">Impossible Bird Game</a>
+</nav>
 
-    <div class="social-links">
-        <a rel="me" href="https://mastodon.social/@paldumais">Mastodon</a>
-        <a rel="me" href="https://www.linkedin.com/in/paldumais/">LinkedIn</a>
-    </div>
+<div class="social-links">
+<a rel="me" href="https://mastodon.social/@paldumais">Mastodon</a>
+<a rel="me" href="https://www.linkedin.com/in/paldumais/">LinkedIn</a>
+</div>
 
 </header>
 
@@ -90,68 +51,72 @@
 
 <article class="full-post">
 
-<h2>My Fedora KDE HDR Journey: When My OLED Said Yes But KDE Said No</h2>
+
+<h2>Investigating HDR Detection Failure on Fedora KDE with an ASUS OLED Panel</h2>
 
 <p class="post-meta">
-Published on 
-<time datetime="2026-07-19">July 19, 2026</time>
+Published on <time datetime="2026-07-19">July 19, 2026</time>
 </p>
 
 
 <p>
-After moving to Fedora 44 KDE on my ASUS Vivobook S14 OLED, one of the things I really wanted to test was HDR. The laptop has a beautiful OLED panel, and Windows already proved that the hardware was capable of HDR.
+After installing Fedora 44 KDE on my ASUS Vivobook S14 OLED, one of the first things I wanted to test was HDR support.
 </p>
 
 <p>
-The specifications looked promising:
+The hardware itself should not be a problem. This laptop has a high-end OLED panel:
 </p>
 
 <ul>
 <li>OLED display</li>
-<li>DisplayHDR True Black 600</li>
+<li>DisplayHDR True Black 600 certification</li>
 <li>2880x1800 resolution</li>
 <li>120Hz refresh rate</li>
 <li>10-bit color support</li>
 <li>DCI-P3 wide color gamut</li>
-<li>400 nits fullscreen brightness</li>
-<li>Over 600 nits peak brightness</li>
+<li>400 cd/m² fullscreen brightness</li>
+<li>616 cd/m² peak brightness (10% window)</li>
 </ul>
 
-<p>
-So I expected Fedora KDE to detect HDR without much trouble.
-</p>
 
 <p>
-Instead, KDE told me:
+Windows already enables HDR correctly on this machine, so I expected Fedora KDE to detect the same capabilities.
 </p>
+
+
+<p>
+Instead, KDE reported:
+</p>
+
 
 <pre>
 HDR: incapable
 Wide Color Gamut: incapable
 </pre>
 
+
 <p>
-At first I thought Fedora simply could not read my display information. But after digging deeper, I found something much more interesting.
+At first, I suspected that Fedora was not reading the display capabilities correctly. After debugging the graphics stack, I found a more interesting situation: the display reports HDR correctly, but the information is not making its way properly into KWin's HDR detection.
 </p>
 
 
-<h3>The EDID Was Actually Perfect</h3>
+
+<h3>Checking the EDID Information</h3>
 
 <p>
-The first thing I checked was the EDID. This is the information that a display provides to the operating system. It contains details about supported resolutions, refresh rates, colors, and HDR capabilities.
+The first step was checking whether the kernel could read the display EDID.
 </p>
 
-<p>
-I dumped the EDID:
-</p>
 
 <pre>
 cat /sys/class/drm/card*-eDP-*/edid > /tmp/panel.edid
 </pre>
 
+
 <p>
-Then decoded it:
+Then I decoded it:
 </p>
+
 
 <pre>
 sudo dnf install edid-decode
@@ -161,91 +126,85 @@ edid-decode /tmp/panel.edid
 
 
 <p>
-The result surprised me. The OLED panel was correctly reporting HDR support.
+The result showed that the OLED panel was correctly exposing HDR capabilities.
 </p>
+
 
 <pre>
 Display Device Technology: Organic LED
 </pre>
 
+
 <p>
-It also reported HDR10 capabilities:
+The DisplayID extension contained:
 </p>
 
+
 <pre>
-Supported color space and EOTF:
+Supported color space and EOTF standard combination:
 DCI-P3, BT.2020/SMPTE ST 2084
 </pre>
 
-<p>
-The ST2084 curve is the PQ curve used by HDR10.
-</p>
-
-
-<h3>The HDR Metadata Was There</h3>
 
 <p>
-The EDID even contained HDR static metadata:
+The HDR static metadata block was also present:
 </p>
+
 
 <pre>
 HDR Static Metadata Data Block
 
 Electro optical transfer functions:
 SMPTE ST2084
+
+Static metadata type 1
 </pre>
 
+
 <p>
-Brightness values also matched what ASUS advertises:
+Brightness information was also correct:
 </p>
 
+
 <pre>
-Full screen luminance:
+Native Maximum Luminance:
 400 cd/m²
 
-10% window luminance:
+10% Rectangular Coverage:
 616 cd/m²
+
+Minimum Luminance:
+0.0005 cd/m²
 </pre>
 
 
 <p>
-At this point, I knew the display was not the problem.
+From the EDID perspective, everything looked correct.
 </p>
+
+
+<h3>The Problem Appears Between DRM and KWin</h3>
+
 
 <p>
-The OLED panel was clearly saying:
+The next step was checking what the Linux DRM layer exposes to user space.
 </p>
 
-<pre>
-"Yes, I support HDR."
-</pre>
-
-<p>
-But KDE was saying:
-</p>
-
-<pre>
-"No, I don't see HDR."
-</pre>
-
-
-<h3>Looking Between AMDGPU and KDE</h3>
-
-<p>
-The next step was checking what Linux's graphics stack was exposing.
-</p>
 
 <p>
 I installed drm_info:
 </p>
 
+
 <pre>
 sudo dnf install drm_info
 </pre>
 
+
 <p>
-Then checked HDR properties:
+Then:
 </p>
+
 
 <pre>
 drm_info | grep -i -A5 hdr
@@ -253,139 +212,218 @@ drm_info | grep -i -A5 hdr
 
 
 <p>
-The important line was:
+The important output was:
 </p>
+
 
 <pre>
 "HDR_OUTPUT_METADATA": blob = 0
 </pre>
 
-<p>
-This explained the problem.
-</p>
 
 <p>
-The AMDGPU driver knew about HDR. The property existed. But no HDR metadata was actually active.
+This was the interesting part.
 </p>
 
 
-<h3>The Problem Was the HDR Pipeline</h3>
+<p>
+The DRM connector exposes the HDR property, but no HDR metadata blob is currently attached.
+</p>
+
 
 <p>
-The chain looked like this:
+The pipeline currently looks like this:
 </p>
+
 
 <pre>
 OLED Panel
+
     |
-    | EDID contains HDR information ✅
+    | EDID contains HDR10 metadata
+    | ✅
+
+AMDGPU DRM Connector
+
     |
-AMDGPU Driver
-    |
-    | HDR property exists ✅
-    |
+    | HDR_OUTPUT_METADATA exists
+    | but blob = 0
+    | ⚠️
+
 KWin
+
     |
-    | HDR metadata missing ❌
-    |
+    | Cannot confirm active HDR capability
+    | ❌
+
 HDR disabled
 </pre>
 
 
-<p>
-The panel was capable. The problem was the communication between the Linux graphics stack and KDE Plasma.
-</p>
 
-
-<h3>A Possible Workaround: Force KWin HDR Detection</h3>
-
-<p>
-While searching for a solution, I found a KWin environment variable:
-</p>
-
-<pre>
-KWIN_FORCE_ASSUME_HDR_SUPPORT=1
-</pre>
-
-<p>
-This tells KWin to assume HDR support instead of relying completely on automatic detection.
-</p>
+<h3>Why This Matters for Developers</h3>
 
 
 <p>
-I tested it first:
+From a user perspective, KDE only sees:
 </p>
 
-<pre>
-export KWIN_FORCE_ASSUME_HDR_SUPPORT=1
-</pre>
-
-<p>
-Then I restarted my KDE session and checked again:
-</p>
-
-<pre>
-kscreen-doctor -o
-</pre>
-
-
-<p>
-If KDE changes from:
-</p>
 
 <pre>
 HDR: incapable
 </pre>
 
-<p>
-to:
-</p>
-
-<pre>
-HDR: capable
-</pre>
 
 <p>
-then the issue was KDE detection rather than the panel itself.
+But the hardware capability is clearly present.
 </p>
 
 
-<h3>Making It Permanent</h3>
-
 <p>
-If the workaround works correctly, it can be added permanently:
+A possible issue is that KWin currently depends too heavily on the DRM connector state instead of considering the HDR information already available through EDID/DisplayID.
 </p>
 
-<pre>
-sudo nano /etc/environment
-</pre>
 
 <p>
-Add:
+Another possibility is that AMDGPU should create or expose the correct HDR metadata blob for internal eDP OLED panels when the EDID advertises HDR static metadata.
 </p>
+
+
+<p>
+The issue appears related to KDE HDR detection behavior and is similar to the discussion tracked here:
+</p>
+
+
+<p>
+<a href="https://bugs.kde.org/show_bug.cgi?id=499673">
+KDE Bug 499673 - HDR detection issues
+</a>
+</p>
+
+
+<h3>Testing a Workaround</h3>
+
+
+<p>
+KWin includes an experimental environment variable:
+</p>
+
 
 <pre>
 KWIN_FORCE_ASSUME_HDR_SUPPORT=1
 </pre>
 
 
-<h3>Important: ICC Profiles Are Different</h3>
-
 <p>
-During this investigation, I also learned that EDID and ICC profiles are completely different things.
+This bypasses normal capability detection and forces KWin to assume HDR support.
 </p>
 
-<p>
-The EDID tells Linux what the display can do.
-</p>
 
 <p>
-The ICC profile tells applications how to reproduce colors accurately.
+I tested it temporarily:
 </p>
 
+
+<pre>
+export KWIN_FORCE_ASSUME_HDR_SUPPORT=1
+</pre>
+
+
 <p>
-For my ASUS OLED panel, I use the ASUS calibration profile:
+Then restarted my KDE session.
 </p>
+
+
+<p>
+If this changes:
+</p>
+
+
+<pre>
+HDR: incapable
+</pre>
+
+
+<p>
+to:
+</p>
+
+
+<pre>
+HDR: capable
+</pre>
+
+
+<p>
+then the problem is most likely detection rather than missing hardware support.
+</p>
+
+
+
+<h3>Making the Workaround Permanent</h3>
+
+
+<p>
+If the workaround behaves correctly, it can be added globally:
+</p>
+
+
+<pre>
+sudo nano /etc/environment
+</pre>
+
+
+<p>
+Add:
+</p>
+
+
+<pre>
+KWIN_FORCE_ASSUME_HDR_SUPPORT=1
+</pre>
+
+
+<p>
+Then reboot.
+</p>
+
+
+
+<h3>ICC Profile vs EDID</h3>
+
+
+<p>
+Another important detail: EDID and ICC profiles are not interchangeable.
+</p>
+
+
+<p>
+The EDID describes what the display supports:
+</p>
+
+<ul>
+<li>HDR capability</li>
+<li>Color primaries</li>
+<li>Brightness levels</li>
+<li>Resolution and refresh rates</li>
+</ul>
+
+
+<p>
+The ICC profile describes how colors should be corrected:
+</p>
+
+<ul>
+<li>Gamma</li>
+<li>White point</li>
+<li>Color accuracy</li>
+</ul>
+
+
+<p>
+For this ASUS panel, the manufacturer profile is:
+</p>
+
 
 <pre>
 M5406WA_1002_834C419D.icm
@@ -393,39 +431,51 @@ M5406WA_1002_834C419D.icm
 
 
 <p>
-The ICC profile improves SDR color accuracy, but it will not enable HDR.
+The ICC profile improves SDR accuracy, but it does not enable HDR.
 </p>
 
 
-<h3>Final Thoughts</h3>
+
+<h3>Conclusion</h3>
+
 
 <p>
-The interesting part of this whole problem is that nothing was wrong with my OLED panel.
+This investigation showed that the OLED panel itself is not the problem.
 </p>
 
+
 <p>
-The display correctly reported:
+The display correctly reports:
 </p>
 
 <ul>
 <li>HDR10 support</li>
-<li>BT.2020 color</li>
-<li>SMPTE ST2084</li>
-<li>10-bit color</li>
+<li>SMPTE ST2084 PQ curve</li>
+<li>BT.2020 color support</li>
+<li>10-bit output</li>
 <li>DisplayHDR True Black 600 brightness levels</li>
 </ul>
 
 
 <p>
-The issue was simply that the Linux HDR pipeline did not connect all the pieces together.
+The issue appears to be somewhere in the Linux HDR pipeline between DRM/AMDGPU and KWin's HDR capability detection.
 </p>
 
-<p>
-Hopefully this helps someone else who has a modern OLED laptop, sees HDR working in Windows, but gets "HDR incapable" in KDE Plasma.
-</p>
 
 <p>
-Sometimes the hardware is ready. Linux just needs a little extra push.
+For developers investigating similar bugs, the important information is:
+</p>
+
+<ul>
+<li>EDID contains valid HDR metadata</li>
+<li>DRM exposes HDR_OUTPUT_METADATA</li>
+<li>HDR_OUTPUT_METADATA blob remains 0</li>
+<li>KWin reports HDR incapable</li>
+</ul>
+
+
+<p>
+Hopefully this helps other users with modern OLED laptops, and hopefully it provides useful information for improving HDR support in KDE Plasma.
 </p>
 
 
@@ -435,13 +485,13 @@ Sometimes the hardware is ready. Linux just needs a little extra push.
 
 
 <footer>
+
 <p>
 &copy; 2026 Pierre-Alexandre Lévesque Dumais. All rights reserved.
 </p>
+
 </footer>
 
-
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXX" crossorigin="anonymous"></script>
 
 </body>
 </html>
