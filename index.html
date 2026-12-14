@@ -1,172 +1,174 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The Digital Canvas of Paldumais</title>
-
- <!-- Metadata for SEO and social sharing -->
-<meta name="description" content="The Digital Canvas of Paldumais — explorations in technology, Linux, AI, and digital life.">
-<meta name="author" content="Pierre-Alexandre Lévesque Dumais">
-<meta name="keywords" content="tech blog, Linux, AI, open-source, digital life, Paldumais">
-
-<!-- Canonical URL -->
-<link rel="canonical" href="https://blog.pald.me/">
-
-<!-- Open Graph / Facebook / LinkedIn -->
-<meta property="og:title" content="The Digital Canvas of Paldumais">
-<meta property="og:description" content="Explorations in technology, Linux, AI, and digital life.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://blog.pald.me/">
-<meta property="og:image" content="https://blog.pald.me/preview.jpg">
-<meta property="og:site_name" content="The Digital Canvas of Paldumais">
-
-<!-- Twitter Card -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="The Digital Canvas of Paldumais">
-<meta name="twitter:description" content="Explorations in technology, Linux, AI, and digital life.">
-<meta name="twitter:image" content="https://blog.pald.me/preview.jpg">
-<meta name="twitter:creator" content="@paldumais">
-
-<!-- LinkedIn Profile -->
-<link rel="me" href="https://www.linkedin.com/in/paldumais/" />
-
-<!-- Favicon -->
-<link rel="icon" href="favicon.ico" type="image/x-icon">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="manifest" href="site.webmanifest">
-
-  <!-- Preconnect hints for performance -->
-  <link rel="preconnect" href="https://www.googletagmanager.com">
-  <link rel="preconnect" href="https://www.google-analytics.com">
-  <link rel="preconnect" href="https://pagead2.googlesyndication.com">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <meta name="author" content="Pierre-Alexandre Lévesque Dumais">
+  <meta name="description" content="Personal notes on Linux, hardware, AI and digital life by Pierre-Alexandre Lévesque Dumais.">
+  <link rel="canonical" href="https://blog.pald.me/">
+  <meta property="og:title" content="The Digital Canvas of Paldumais">
+  <meta property="og:description" content="Personal notes on Linux, hardware, AI and digital life by Pierre-Alexandre Lévesque Dumais.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://blog.pald.me/">
+  <meta property="og:site_name" content="The Digital Canvas of Paldumais">
+  <meta property="og:image" content="https://blog.pald.me/preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@paldumais">
+  <link rel="icon" href="assets/logo.svg">
+  <script src="blog.js"></script>
   <link rel="stylesheet" href="style.css">
-
-  <!-- Google Analytics (GA4) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-XXXXXXXXXX');
-  </script>
 </head>
 <body>
-  <!-- Skip link for accessibility -->
-  <a href="#main-content" class="skip-link">Skip to main content</a>
-
-  <!-- Header -->
-  <header>
-    <h1>The Digital Canvas of Paldumais</h1>
-    <nav aria-label="Main navigation">
-      <a href="index.html" aria-current="page">Home</a>
+  <a class="skip" href="#main-content">Skip to content</a>
+  <header lang="en">
+    <nav class="wrap" aria-label="Main">
+      <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="32" height="32">Paldumais</a>
+      <a href="index.html#articles" aria-current="page">Articles</a>
       <a href="about.html">About</a>
-      <a href="https://terminal.pald.me/">Fun Terminal</a>
-      <a href="https://terminal.pald.me/codebeat/">CodeBeat</a>
-      <a href="https://terminal.pald.me/impossible-bird-game/">Impossible Bird Game</a>
+      <details>
+        <summary>Projects <svg class="down" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div>
+          <a href="https://terminal.pald.me/">Fun Terminal ↗</a>
+          <a href="https://terminal.pald.me/codebeat/">CodeBeat ↗</a>
+          <a href="https://terminal.pald.me/impossible-bird-game/">Impossible Bird Game ↗</a>
+        </div>
+      </details>
+      <button hidden id="theme" aria-label="Light mode"><svg class="sun" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 12a5 5 0 1 0 10 0a5 5 0 1 0-10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg><svg class="moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 14A9 9 0 0 1 10 3a9.5 9.5 0 1 0 11 11Z"/></svg></button>
     </nav>
-    <div class="social-links">
-      <a rel="me" href="https://mastodon.social/@paldumais" aria-label="Follow on Mastodon">Mastodon</a>
-      <a rel="me" href="https://www.linkedin.com/in/paldumais/" aria-label="Connect on LinkedIn">LinkedIn</a>
-    </div>
   </header>
-
-  <!-- Main content -->
-  <main id="main-content" class="container">
-      <article class="post-preview">
-      <h2><a href="post12.html">Fedora 44 KDE: My Journey Into a Modern Linux Desktop</a></h2>
-      <p class="post-meta"><time datetime="2026-07-19">July 19, 2026</time></p>
-      <p class="post-summary">Exploring my transition to Fedora 44 KDE, optimizing Wayland, AMD graphics, HDR, audio, networking, and performance on the ASUS Vivobook S14 OLED.</p>
-      <a href="post12.html" class="btn" aria-label="Read more about Fedora 44 KDE: My Journey Into a Modern Linux Desktop">Read More →</a>
-    </article>
-    
-    <article class="post-preview">
-      <h2><a href="post11.html">Fine-Tuning My Audio: Ubuntu, EasyEffects, and the FiiO KA13</a></h2>
-      <p class="post-meta"><time datetime="2025-09-25">September 25, 2025</time></p>
-      <p class="post-summary">Achieving high-fidelity audio on Ubuntu 24.04 by pairing a FiiO KA13 DAC with ATH-MSR7b headphones and EasyEffects for personalized sound.</p>
-      <a href="post11.html" class="btn" aria-label="Read more about Fine-Tuning My Audio">Read More →</a>
-    </article>
-
-    <article class="post-preview">
-      <h2><a href="post10.html">Mastering the ASUS Vivobook S14 OLED M5406WA</a></h2>
-      <p class="post-meta"><time datetime="2025-09-18">September 18, 2025</time></p>
-      <p class="post-summary">Optimizing the ASUS Vivobook S14 with fine-tuned power-performance settings like PCIe Link State Power Management.</p>
-      <a href="post10.html" class="btn" aria-label="Read more about Mastering the ASUS Vivobook S14">Read More →</a>
-    </article>
-
-    <article class="post-preview">
-      <h2><a href="post9.html">The Alluring Simplicity of a Flawed Idea</a></h2>
-      <p class="post-meta"><time datetime="2025-09-14">September 14, 2025</time></p>
-      <p class="post-summary">Why “if it ain't broke, don’t fix it” is dangerous in a fast-changing world, and why constant improvement wins.</p>
-      <a href="post9.html" class="btn">Read More →</a>
-    </article>
-
-    <article class="post-preview">
-      <h2><a href="post8.html">Simple Cybersecurity Habits I Practice</a></h2>
-      <p class="post-meta"><time datetime="2025-09-12">September 12, 2025</time></p>
-      <p class="post-summary">The small but powerful cybersecurity habits that protect my digital life.</p>
-      <a href="post8.html" class="btn" aria-label="Read more about Simple Cybersecurity Habits">Read More →</a>
-    </article>
-
-    <article class="post-preview">
-      <h2><a href="post7.html">String Theory: A Journey into the Fabric of Reality</a></h2>
-      <p class="post-meta"><time datetime="2025-09-16">September 16, 2025</time></p>
-      <p class="post-summary">Exploring one of physics’ most ambitious unification attempts—tiny vibrating strings and extra dimensions.</p>
-      <a href="post7.html" class="btn" aria-label="Read more about String Theory">Read More →</a>
-    </article>
-
-    <article class="post-preview">
-      <h2><a href="post6.html">L'Amour à l'Ère de l'Algorithme</a></h2>
-      <p class="post-meta">15 septembre 2025</p>
-      <p class="post-summary">Une enquête sur la manière dont l’IA redéfinit l’intimité à travers les générations.</p>
-      <a href="post6.html" class="btn">Lire la suite →</a>
-    </article>
-
-    <article class="post-preview">
-      <h2><a href="post5.html">From Browser Wars to Engine Monoculture</a></h2>
-      <p class="post-meta"><time datetime="2025-09-12">September 12, 2025</time></p>
-      <p class="post-summary">Tracing the web’s journey from incompatibility chaos to WebKit/Blink dominance.</p>
-      <a href="post5.html" class="btn">Read More →</a>
-    </article>
-
-    <article class="post-preview">
-      <h2><a href="post4.html">Vibe Coding Unleashed</a></h2>
-      <p class="post-meta">September 9, 2025</p>
-      <p class="post-summary">How I learned to embrace “vibe coding” with AI while staying precise and geeky.</p>
-      <a href="post4.html" class="btn" aria-label="Read more about Vibe Coding Unleashed">Read More →</a>
-    </article>
-
-    <article class="post-preview">
-      <h2><a href="post3.html">How Hyprland Turned My CachyOS Desktop Into a Tiling Machine</a></h2>
-      <p class="post-meta"><time datetime="2025-09-05">September 5, 2025</time></p>
-      <p class="post-summary">From messy windows to a well-oiled tiling setup with Hyprland on CachyOS.</p>
-      <a href="post3.html" class="btn" aria-label="Read more about Hyprland on CachyOS">Read More →</a>
-    </article>
-
-    <article class="post-preview">
-      <h2><a href="post2.html">My Personal Journey with CachyOS</a></h2>
-      <p class="post-meta"><time datetime="2025-09-02">September 2, 2025</time></p>
-      <p class="post-summary">How Linux went from Ubuntu 8.04 experiments to finally sticking with CachyOS.</p>
-      <a href="post2.html" class="btn" aria-label="Read more about My Personal Journey with CachyOS">Read More →</a>
-    </article>
-
-    <article class="post-preview">
-      <h2><a href="post1.html">And So It Begins</a></h2>
-      <p class="post-meta"><time datetime="2025-08-28">August 28, 2025</time></p>
-      <p class="post-summary">The summary of my very first blog post.</p>
-      <a href="post1.html" class="btn" aria-label="Read more about And So It Begins">Read More →</a>
-    </article>
+  <main id="main-content">
+    <div class="hero">
+      <div class="wrap">
+        <p class="eyebrow">Pierre-Alexandre Lévesque Dumais</p>
+        <h1>The Digital Canvas<span aria-hidden="true">_</span></h1>
+        <p>Notes on Linux, hardware, and digital life from a tech enthusiast in Québec.</p>
+      </div>
+    </div>
+    <section class="wrap" id="articles" aria-labelledby="latest">
+      <div class="toolbar">
+        <h2 id="latest">Latest articles</h2>
+        <div id="filters" hidden>
+          <label><svg class="search" aria-hidden="true" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0a7 7 0 1 1 14 0M15 15l6 6"/></svg><input type="search" aria-label="Search articles" placeholder="Search articles…"></label>
+          <label><select aria-label="Filter by topic"><option value="">All topics</option></select><svg class="down" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></label>
+        </div>
+      </div>
+      <p id="results" role="status"></p>
+      <article class="row terminal-post">
+        <span class="tile"><svg class="terminal" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5l7 7-7 7M12 19h8"/></svg></span>
+        <div>
+          <p class="meta"><b>Linux</b> · <time datetime="2026-07-19">Jul 19, 2026</time> · 3 min read</p>
+          <h3><a href="post12.html">Why Fedora KDE Couldn’t Detect HDR on My ASUS OLED</a></h3>
+          <p>Tracing a missing HDR toggle from the panel’s EDID to KWin on Fedora 44.</p>
+        </div>
+        <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      </article>
+      <article class="row audio-post">
+        <span class="tile"><svg class="audio" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 16v-4a9 9 0 0 1 18 0v4M3 13h4v7H5a2 2 0 0 1-2-2zM21 13h-4v7h2a2 2 0 0 0 2-2z"/></svg></span>
+        <div>
+          <p class="meta"><b>Audio</b> · <time datetime="2025-09-25">Sep 25, 2025</time> · 3 min read</p>
+          <h3><a href="post11.html">Fine-Tuning My Audio: Ubuntu, EasyEffects, and the FiiO KA13</a></h3>
+          <p>How I tuned my ATH-MSR7b headphones with a USB DAC and a custom EQ.</p>
+        </div>
+        <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      </article>
+      <article class="row laptop-post">
+        <span class="tile"><svg class="laptop" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 16V5h16v11M4 16h16l2 4H2z"/></svg></span>
+        <div>
+          <p class="meta"><b>Hardware</b> · <time datetime="2025-09-18">Sep 18, 2025</time> · 5 min read</p>
+          <h3><a href="post10.html">Mastering the ASUS Vivobook S14 OLED M5406WA</a></h3>
+          <p>The power settings I use to balance battery life and performance.</p>
+        </div>
+        <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      </article>
+      <article class="row orbit-post">
+        <span class="tile"><svg class="orbit" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 21C-4 14 14-4 21 3S10 28 3 21M3 3C10-4 28 14 21 21S-4 10 3 3M12 12h.1"/></svg></span>
+        <div>
+          <p class="meta"><b>Science</b> · <time datetime="2025-09-16">Sep 16, 2025</time> · 18 min read</p>
+          <h3><a href="post7.html">String Theory: Unraveling the Hidden Symphony of Reality</a></h3>
+          <p>Exploring one of physics' most ambitious unification attempts—tiny vibrating strings and extra dimensions.</p>
+        </div>
+        <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      </article>
+      <article class="row spark-post" lang="fr">
+        <span class="tile"><svg class="spark" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 4Q10 12 2 12Q10 12 10 21Q10 12 18 12Q10 12 10 4M19 3v5m-2.5-2.5h5"/></svg></span>
+        <div>
+          <p class="meta"><b>AI</b> · <time datetime="2025-09-15">15 sept. 2025</time> · 5 min de lecture</p>
+          <h3><a href="post6.html">L'Amour à l'Ère de l'Algorithme</a></h3>
+          <p>Une enquête sur la manière dont l'IA redéfinit l'intimité à travers les générations.</p>
+        </div>
+        <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      </article>
+      <article class="row pen-post">
+        <span class="tile"><svg class="pen" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 21l1-5L17 3l4 4L8 20zM14 6l4 4"/></svg></span>
+        <div>
+          <p class="meta"><b>Opinion</b> · <time datetime="2025-09-14">Sep 14, 2025</time> · 6 min read</p>
+          <h3><a href="post9.html">The Alluring Simplicity of a Flawed Idea</a></h3>
+          <p>Why 'if it ain't broke, don't fix it' is dangerous in a fast-changing world.</p>
+        </div>
+        <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      </article>
+      <article class="row shield-post">
+        <span class="tile"><svg class="shield" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l8 3v6q0 7-8 11-8-4-8-11V5zM8 12l3 3 5-6"/></svg></span>
+        <div>
+          <p class="meta"><b>Security</b> · <time datetime="2025-09-12">Sep 12, 2025</time> · 14 min read</p>
+          <h3><a href="post8.html">Simple Cybersecurity Habits I Practice</a></h3>
+          <p>The small but powerful cybersecurity habits that protect my digital life.</p>
+        </div>
+        <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      </article>
+      <article class="row web-post">
+        <span class="tile"><svg class="web" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0M2 12h20M12 2q-9 10 0 20q9-10 0-20"/></svg></span>
+        <div>
+          <p class="meta"><b>Web</b> · <time datetime="2025-09-12">Sep 12, 2025</time> · 4 min read</p>
+          <h3><a href="post5.html">From Browser Wars to Engine Monoculture</a></h3>
+          <p>Tracing the web's journey from incompatibility chaos to WebKit/Blink dominance.</p>
+        </div>
+        <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      </article>
+      <article class="row spark-post">
+        <span class="tile"><svg class="spark" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 4Q10 12 2 12Q10 12 10 21Q10 12 18 12Q10 12 10 4M19 3v5m-2.5-2.5h5"/></svg></span>
+        <div>
+          <p class="meta"><b>AI</b> · <time datetime="2025-09-09">Sep 9, 2025</time> · 5 min read</p>
+          <h3><a href="post4.html">How I Learned to Chill, Chat with AI, and Still Keep My Geek Hat On</a></h3>
+          <p>How I learned to embrace vibe coding with AI while staying precise and geeky.</p>
+        </div>
+        <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      </article>
+      <article class="row terminal-post">
+        <span class="tile"><svg class="terminal" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5l7 7-7 7M12 19h8"/></svg></span>
+        <div>
+          <p class="meta"><b>Linux</b> · <time datetime="2025-09-05">Sep 5, 2025</time> · 3 min read</p>
+          <h3><a href="post3.html">How Hyprland Turned My CachyOS Desktop Into a Tiling Machine</a></h3>
+          <p>From messy windows to a well-oiled tiling setup with Hyprland on CachyOS.</p>
+        </div>
+        <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      </article>
+      <article class="row terminal-post">
+        <span class="tile"><svg class="terminal" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5l7 7-7 7M12 19h8"/></svg></span>
+        <div>
+          <p class="meta"><b>Linux</b> · <time datetime="2025-09-02">Sep 2, 2025</time> · 2 min read</p>
+          <h3><a href="post2.html">My Personal Journey with CachyOS</a></h3>
+          <p>How Linux went from Ubuntu 8.04 experiments to finally sticking with CachyOS.</p>
+        </div>
+        <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      </article>
+      <article class="row pen-post">
+        <span class="tile"><svg class="pen" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 21l1-5L17 3l4 4L8 20zM14 6l4 4"/></svg></span>
+        <div>
+          <p class="meta"><b>Personal</b> · <time datetime="2025-08-28">Aug 28, 2025</time> · 1 min read</p>
+          <h3><a href="post1.html">And So It Begins</a></h3>
+          <p>Why I started writing about technology, travel and the things I learn along the way.</p>
+        </div>
+        <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      </article>
+    </section>
   </main>
-
-  <!-- Footer -->
-  <footer>
-    <p>&copy; 2025 Pierre-Alexandre Lévesque Dumais. All rights reserved.</p>
+  <footer class="wrap" lang="en">
+    <span>© 2026 Pierre-Alexandre Lévesque Dumais</span>
+    <a rel="me" href="https://mastodon.social/@paldumais">Mastodon ↗</a>
+    <a rel="me" href="https://www.linkedin.com/in/paldumais/">LinkedIn ↗</a>
+    <a rel="me" href="https://github.com/Paldumais">GitHub ↗</a>
   </footer>
-
-  <!-- Google AdSense -->
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXX" crossorigin="anonymous"></script>
 </body>
 </html>

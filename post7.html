@@ -1,105 +1,61 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>String Theory: Unraveling the Hidden Symphony of Reality - The Digital Canvas of Paldumais</title>
-  
-    <!-- Metadata for SEO -->
-    <meta name="description" content="Exploring one of physics' most ambitious unification attempts—tiny vibrating strings and extra dimensions.">
-    <meta name="author" content="Pierre-Alexandre Lévesque Dumais">
-    
-    <!-- Canonical URL -->
-    <link rel="canonical" href="https://blog.pald.me/post7.html">
-    
-    <!-- Open Graph -->
-    <meta property="og:title" content="String Theory: A Journey into the Fabric of Reality - The Digital Canvas of Paldumais">
-    <meta property="og:description" content="Exploring one of physics' most ambitious unification attempts—tiny vibrating strings and extra dimensions.">
-    <meta property="og:type" content="article">
-    <meta property="og:url" content="https://blog.pald.me/post7.html">
-    <meta property="og:site_name" content="The Digital Canvas of Paldumais">
-    
-  
-  
-    
-    
-  <link rel="preconnect" href="https://www.googletagmanager.com">
-  <link rel="preconnect" href="https://www.google-analytics.com">
-  <link rel="preconnect" href="https://pagead2.googlesyndication.com">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-    <style>
-        /* Embedded styles for a cleaner, more dynamic feel */
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(15px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        main.container article.full-post {
-            animation: fadeIn 0.7s ease-out forwards;
-        }
-        .full-post a {
-            transition: color 0.3s ease, text-decoration-color 0.3s ease;
-            text-decoration-color: oklch(85% 0.18 200 / 0.5);
-        }
-        .full-post a:hover {
-            color: oklch(80% 0.2 230);
-            text-decoration-color: oklch(80% 0.2 230);
-        }
-        .full-post h3, .full-post h4 {
-            transition: color 0.3s ease;
-        }
-        .full-post h3:hover, .full-post h4:hover {
-            color: oklch(80% 0.18 200);
-        }
-    </style>
-  <!-- Google Analytics (GA4) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-XXXXXXXXXX');
-  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>String Theory: Unraveling the Hidden Symphony of Reality — The Digital Canvas of Paldumais</title>
+  <meta name="author" content="Pierre-Alexandre Lévesque Dumais">
+  <meta name="description" content="Exploring one of physics' most ambitious unification attempts—tiny vibrating strings and extra dimensions.">
+  <link rel="canonical" href="https://blog.pald.me/post7.html">
+  <meta property="og:title" content="String Theory: Unraveling the Hidden Symphony of Reality">
+  <meta property="og:description" content="Exploring one of physics' most ambitious unification attempts—tiny vibrating strings and extra dimensions.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://blog.pald.me/post7.html">
+  <meta property="og:site_name" content="The Digital Canvas of Paldumais">
+  <meta property="og:image" content="https://blog.pald.me/preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@paldumais">
+  <link rel="icon" href="assets/logo.svg">
+  <script src="blog.js"></script>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- Skip link for accessibility -->
-    <a href="#main-content" class="skip-link">Skip to main content</a>
-
-    <header>
-        <h1>The Digital Canvas of Paldumais</h1>
-        <nav aria-label="Main navigation">
-            <a href="index.html">Home</a>
-            <a href="about.html">About</a>
-            <a href="https://terminal.pald.me/">Fun Terminal</a>
-            <a href="https://terminal.pald.me/codebeat/">CodeBeat</a>
-            <a href="https://terminal.pald.me/impossible-bird-game/">Impossible Bird Game</a>
-        </nav>
-        <div class="social-links">
-            <a rel="me" href="https://mastodon.social/@paldumais" aria-label="Follow on Mastodon">Mastodon</a>
-            <a rel="me" href="https://www.linkedin.com/in/paldumais/" aria-label="Connect on LinkedIn">LinkedIn</a>
+  <a class="skip" href="#main-content">Skip to content</a>
+  <header lang="en">
+    <nav class="wrap" aria-label="Main">
+      <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="32" height="32">Paldumais</a>
+      <a href="index.html#articles">Articles</a>
+      <a href="about.html">About</a>
+      <details>
+        <summary>Projects <svg class="down" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div>
+          <a href="https://terminal.pald.me/">Fun Terminal ↗</a>
+          <a href="https://terminal.pald.me/codebeat/">CodeBeat ↗</a>
+          <a href="https://terminal.pald.me/impossible-bird-game/">Impossible Bird Game ↗</a>
         </div>
-    </header>
-
-    <main id="main-content" class="container">
-        <article class="full-post">
-            <h2>String Theory: Unraveling the Hidden Symphony of Reality</h2>
-            <p class="post-meta">Published on <time datetime="2025-09-16">September 16, 2025</time></p>
-
-            <h3>The Greatest Mystery in Modern Physics</h3>
+      </details>
+      <button hidden id="theme" aria-label="Light mode"><svg class="sun" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 12a5 5 0 1 0 10 0a5 5 0 1 0-10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg><svg class="moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 14A9 9 0 0 1 10 3a9.5 9.5 0 1 0 11 11Z"/></svg></button>
+    </nav>
+  </header>
+  <main id="main-content">
+    <article class="prose orbit-post">
+      <a class="back" href="index.html#articles">← All articles</a>
+      <p class="meta"><b>Science</b> · <time datetime="2025-09-16">September 16, 2025</time> · 18 min read</p>
+      <h1>String Theory: Unraveling the Hidden Symphony of Reality</h1>
+      <p class="byline">By Pierre-Alexandre Lévesque Dumais</p>
+      <h2>The Greatest Mystery in Modern Physics</h2>
             <p>Picture this: You're standing in a vast library that contains all the knowledge of the universe. In one wing, you find the most elegant and precise description of how massive objects like planets, stars, and galaxies dance through space and time. This section, labeled "General Relativity," reveals that what we call gravity is actually the curvature of spacetime itself—imagine a bowling ball placed on a stretched rubber sheet, creating dips and curves that guide the motion of marbles rolled nearby.</p>
             <p>In another wing of this cosmic library, you discover an equally remarkable collection of knowledge about the microscopic world. This section, "Quantum Mechanics," describes a realm so strange it defies common sense. Here, particles can exist in multiple places simultaneously, can tunnel through barriers that should be impenetrable, and seem to communicate instantaneously across vast distances. Yet despite its weirdness, this quantum description has given us lasers, computers, and GPS satellites—technologies that work with breathtaking precision.</p>
             <p>But here's where our cosmic library reveals its deepest mystery: when you try to find the section that combines these two wings of knowledge, you discover something shocking. The books are gibberish. The pages are filled with mathematical equations that spiral into infinity, producing answers that make no sense. It's as if the universe has been written in two different languages that, despite their individual eloquence, cannot be translated into each other.</p>
             <p>This is the central crisis that has haunted physics for nearly a century. We have two theories that are individually triumphant but collectively incompatible. String theory represents perhaps the most ambitious attempt to rewrite the entire library of physics in a single, unified language.</p>
 
-            <h3>The Birth of a Revolutionary Idea: From Nuclear Physics to Cosmic Unity</h3>
+            <h2>The Birth of a Revolutionary Idea: From Nuclear Physics to Cosmic Unity</h2>
             <p>The story of string theory begins not with grand ambitions to unify physics, but with a much more modest goal. In the late 1960s, a young Italian physicist named Gabriele Veneziano was struggling with one of the most puzzling forces in nature—the strong nuclear force that holds the protons and neutrons together in atomic nuclei.</p>
             <p>Imagine trying to understand how a extremely powerful glue works, but every time you try to pull apart the pieces it's holding together, the glue seems to get stronger rather than weaker. This was exactly the bizarre behavior physicists observed with the strong nuclear force. Pull two protons apart, and instead of the force weakening with distance (as we'd expect), it actually increases, like a rubber band being stretched.</p>
             <p>Veneziano was browsing through old mathematical texts when he stumbled upon a 200-year-old formula created by the Swiss mathematician Leonhard Euler. This ancient mathematical function, known as Euler's beta function, seemed to perfectly describe some aspects of strong nuclear interactions. But as Veneziano and his colleagues developed this idea further, they made a startling discovery: the mathematics was describing not point-like particles, but tiny, vibrating strings.</p>
             <p>At first, this seemed like merely a curious mathematical quirk. But as physicists in the 1970s delved deeper into the implications, they realized they had stumbled upon something far more profound than anyone had anticipated.</p>
 
-            <h3>The String Revolution: When Mathematics Revealed Hidden Reality</h3>
+            <h2>The String Revolution: When Mathematics Revealed Hidden Reality</h2>
             <p>Let's take a moment to truly appreciate the radical nature of what string theory proposes. For over two thousand years, since the ancient Greek philosopher Democritus first proposed that matter was made of indivisible atoms, we've thought of the fundamental building blocks of reality as tiny, solid pieces—like incredibly small LEGO blocks from which everything else is constructed.</p>
             <p>Even as our understanding became more sophisticated, this basic picture persisted. Atoms were made of protons, neutrons, and electrons. Protons and neutrons were made of quarks. At each level, we imagined smaller and smaller point-like particles, each with no internal structure of their own.</p>
             <p>Now, string theory asks us to abandon this ancient intuition entirely. Instead of imagining fundamental particles as dimensionless points, we must envision them as inconceivably tiny loops of vibrating energy—strings so small that if an atom were enlarged to the size of the solar system, a string would still be smaller than a tree on Earth.</p>
@@ -107,13 +63,13 @@
             <p>String theory proposes that reality works in a similar way. There's only one type of fundamental string, but it can vibrate in countless different patterns. Each vibrational pattern corresponds to what we observe as a different type of particle. A string vibrating in one mode might appear to us as an electron, with its characteristic mass and electric charge. The same string, vibrating in a different pattern, might manifest as a photon—a particle of light with no mass but carrying electromagnetic energy. Another vibrational mode might produce a quark, or a neutrino, or any of the dozens of particles we've discovered in our accelerators.</p>
             <p>Think about this for a moment: string theory is suggesting that the entire rich tapestry of matter and energy in the universe—from the electrons in your brain to the photons streaming from distant stars—is really just one type of entity vibrating in different ways. It's as if the entire universe is a cosmic symphony, and what we perceive as different particles are actually different notes played by the same fundamental instrument.</p>
 
-            <h3>The Accidental Discovery of Gravity</h3>
+            <h2>The Accidental Discovery of Gravity</h2>
             <p>As string theorists in the 1970s worked out the mathematical implications of their vibrating strings, they encountered something completely unexpected. Among all the possible vibrational patterns their equations described, there was one particular mode that had very specific properties: it was massless, had a certain type of spin, and interacted with other particles in a very particular way.</p>
             <p>These properties matched exactly what theorists predicted for the graviton—the hypothetical particle that would carry the gravitational force in the same way that photons carry the electromagnetic force. The string theorists had been trying to understand the strong nuclear force, but their mathematics had spontaneously produced gravity.</p>
             <p>This was like setting out to build a better mousetrap and accidentally discovering a cure for cancer. No one had put gravity into string theory by hand; it emerged naturally from the mathematics. This unexpected appearance of gravity was the first hint that string theory might be far more than just another model of particle physics—it might be the long-sought theory of quantum gravity.</p>
             <p>To appreciate why this was so remarkable, consider that physicists had been trying for decades to find a quantum theory of gravity. Einstein himself spent the last thirty years of his life searching for a unified field theory that could combine gravity with the other forces of nature. The fact that gravity appeared uninvited in string theory suggested that the universe might be far more interconnected than anyone had dared to imagine.</p>
 
-            <h3>Journey into Hidden Dimensions: Why Our 3D World Might Be an Illusion</h3>
+            <h2>Journey into Hidden Dimensions: Why Our 3D World Might Be an Illusion</h2>
             <p>Perhaps the most mind-bending aspect of string theory is its insistence that our familiar three-dimensional world is just a shadow of a far richer, higher-dimensional reality. To understand why string theory requires extra dimensions, and what this might mean for our understanding of reality, we need to take a journey into some truly exotic mathematics.</p>
             <p>Imagine you're an ant crawling on what appears to be a telephone wire. From your ant's perspective, you can only move forward or backward along the wire—your world is essentially one-dimensional. You have no idea that the wire actually extends in all three dimensions of space, because the wire is so thin that the "extra" dimensions around its circumference are invisible to you.</p>
             <p>Now imagine that you're not an ant, but a human being, and the "telephone wire" is actually the entire three-dimensional space you think you live in. String theory suggests that just as the ant couldn't perceive the full three-dimensional nature of the wire, we might be unable to perceive the full higher-dimensional nature of spacetime.</p>
@@ -123,7 +79,7 @@
             <p>Similarly, string theorists propose that at every point in our three-dimensional space, there might be six additional dimensions curled up in incredibly complex shapes called Calabi-Yau manifolds. These mathematical structures are so intricate and beautiful that they challenge our ability to visualize them. Imagine trying to fold a six-dimensional space into a shape so small that it fits within a region smaller than the smallest known particle, yet so complex that it can encode all the information necessary to determine the properties of every type of particle in the universe.</p>
             <p>The specific shape of these curled-up dimensions would be crucial. Just as the shape of a violin's body determines what sounds it can produce, the geometry of the compactified dimensions would determine what types of particles and forces we observe in our three-dimensional world. Different shapes would give rise to universes with different physics—some might have stronger or weaker forces, different numbers of particle types, or even different numbers of large dimensions.</p>
 
-            <h3>The Unification of Forces: How Strings Weave the Fabric of Reality</h3>
+            <h2>The Unification of Forces: How Strings Weave the Fabric of Reality</h2>
             <p>One of the most elegant aspects of string theory is how it naturally unifies all the fundamental forces of nature. In our current understanding of physics, we recognize four fundamental forces: gravity, electromagnetism, the weak nuclear force (responsible for certain types of radioactive decay), and the strong nuclear force (which holds atomic nuclei together).</p>
             <p>Each of these forces has very different characteristics. Gravity is incredibly weak—you can easily overcome the gravitational pull of the entire Earth by picking up a paperclip with a small magnet—yet it acts over infinite distances and always attracts. Electromagnetism can be either attractive or repulsive and is much stronger than gravity. The nuclear forces are extremely powerful but only act over very short distances, smaller than the size of an atomic nucleus.</p>
             <p>In the standard model of particle physics, these forces are mediated by different types of particles. Photons carry electromagnetic force, W and Z bosons carry the weak nuclear force, gluons carry the strong nuclear force, and hypothetical gravitons would carry the gravitational force. Each force has its own set of rules and mathematical description.</p>
@@ -132,7 +88,7 @@
             <p>In string theory, what we perceive as an electromagnetic interaction between two electrons is really the result of strings vibrating in particular patterns and exchanging other strings vibrating in different patterns. A gravitational interaction between two masses is described by the same mathematical framework, just with strings vibrating in different modes.</p>
             <p>This unification suggests something profound about the nature of reality: the apparent complexity and diversity of physical phenomena might emerge from an underlying simplicity that is almost breathtaking in its elegance.</p>
 
-            <h3>The Multiverse: When One Theory Describes Infinite Realities</h3>
+            <h2>The Multiverse: When One Theory Describes Infinite Realities</h2>
             <p>As string theorists developed their ideas through the 1980s and 1990s, they made a discovery that was both thrilling and deeply troubling. The theory didn't just describe one possible universe—it described an enormous number of them.</p>
             <p>Remember those extra dimensions we discussed, curled up in complex Calabi-Yau shapes? It turns out there are many, many different ways these dimensions can be curled up. Each different configuration leads to a universe with different physical laws, different particles, and different force strengths.</p>
             <p>How many different possibilities are there? The estimates are staggering. Conservative calculations suggest at least 10^100 different possible universes that string theory could describe. More liberal estimates go as high as 10^500—a number so large that it's difficult to comprehend. To put this in perspective, the number of atoms in the observable universe is estimated to be around 10^80, which is minuscule compared to the number of possible string theory universes.</p>
@@ -141,7 +97,7 @@
             <p>Some string theorists have embraced the landscape, suggesting that perhaps all of these possible universes actually exist in a vast multiverse. According to this view, our universe is just one bubble in an infinite foam of universes, each with its own physics. We find ourselves in a universe compatible with life not because string theory predicts it, but because we can only exist in universes where the physical laws allow life to develop.</p>
             <p>This idea, known as the anthropic principle in cosmology, is deeply controversial. Critics argue that if a theory can explain any possible observation by appealing to other universes we can never observe, then it's not really making scientific predictions at all. Supporters counter that the multiverse might be a real feature of nature, and that dismissing it simply because it's difficult to test would be like refusing to believe in other galaxies because we can't visit them.</p>
 
-            <h3>Experimental Challenges: Searching for Strings in a World of Points</h3>
+            <h2>Experimental Challenges: Searching for Strings in a World of Points</h2>
             <p>One of the most significant challenges facing string theory is the enormous difficulty of testing its predictions experimentally. The fundamental strings of string theory are incredibly tiny—about 10^-35 meters in length. This is called the Planck length, and it represents a scale so small that if an atom were magnified to the size of the solar system, the Planck length would still be smaller than the width of a human hair.</p>
             <p>To directly observe phenomena at this scale would require particle accelerators with energies about 10^16 times higher than the Large Hadron Collider, the most powerful particle accelerator ever built. Building such a machine would require energies comparable to the total power output of the sun, making direct tests of string theory impossible with any conceivable technology.</p>
             <p>But string theorists haven't given up hope. They've identified several ways that string theory might leave indirect signatures that we could potentially observe:</p>
@@ -153,7 +109,7 @@
                 <li><strong>Black Hole Information:</strong> String theory has provided new insights into what happens when matter falls into black holes, potentially resolving the information paradox that has puzzled physicists for decades.</li>
             </ul>
 
-            <h3>The Mathematics of Reality: How Abstract Equations Reveal Physical Truth</h3>
+            <h2>The Mathematics of Reality: How Abstract Equations Reveal Physical Truth</h2>
             <p>To truly appreciate the power and beauty of string theory, we need to understand how mathematics can reveal truths about physical reality that seem almost magical in their precision and scope.</p>
             <p>When Einstein developed his theory of general relativity, he was guided primarily by mathematical beauty and consistency rather than experimental data. He started with abstract mathematical principles—the equivalence of acceleration and gravity, the geometry of curved spacetime—and worked out their implications using the mathematics of differential geometry. Only later were his predictions confirmed by observations of bent starlight during solar eclipses and the precession of Mercury's orbit.</p>
             <p>String theory represents an even more extreme example of mathematics leading physical insight. The theory emerged not from experimental observations that needed explanation, but from the internal logic and consistency requirements of the mathematics itself.</p>
@@ -161,20 +117,20 @@
             <p>This interplay between mathematics and physics raises profound questions about the nature of reality. Why should abstract mathematical structures correspond so precisely to physical phenomena? The physicist Eugene Wigner called this "the unreasonable effectiveness of mathematics in the natural sciences," and it remains one of the deepest mysteries in our understanding of the universe.</p>
             <p>String theory pushes this mystery to its limit. The theory suggests that reality at its most fundamental level might be purely mathematical—that what we think of as physical matter and energy might be nothing more than patterns in abstract mathematical structures. If this is true, then the universe isn't just described by mathematics—it might actually be mathematics.</p>
 
-            <h3>Beyond String Theory: New Horizons in Fundamental Physics</h3>
+            <h2>Beyond String Theory: New Horizons in Fundamental Physics</h2>
             <p>While string theory has dominated theoretical physics for several decades, it's important to understand that it's not the only approach to unifying our understanding of the universe. Other theoretical frameworks are being explored, each offering different insights into the fundamental nature of reality.</p>
             <p><strong>Loop Quantum Gravity</strong> takes a different approach to unifying gravity with quantum mechanics. Instead of starting with strings, it suggests that spacetime itself is quantized—made up of discrete, indivisible units at the smallest scales. According to this theory, if you could examine space and time with sufficient magnification, you would discover that they have a granular structure, like a fabric woven from incredibly tiny threads.</p>
             <p><strong>Causal Set Theory</strong> proposes that spacetime consists of discrete points connected by causal relationships—essentially suggesting that the universe is more like a vast computer program than a continuous geometric structure.</p>
             <p><strong>Emergent Gravity</strong> theories suggest that gravity might not be a fundamental force at all, but rather an emergent phenomenon that arises from more basic quantum mechanical processes—much like temperature emerges from the motion of molecules, even though individual molecules don't have temperature.</p>
             <p>These alternative approaches remind us that string theory, despite its mathematical beauty and theoretical successes, might not be the final answer to our quest for a unified understanding of physics.</p>
 
-            <h3>The Cultural Impact: How String Theory Changes How We Think</h3>
+            <h2>The Cultural Impact: How String Theory Changes How We Think</h2>
             <p>String theory has had impacts far beyond the confines of theoretical physics. It has influenced philosophy, spawned popular books and documentaries, and changed how we think about fundamental questions of existence.</p>
             <p>The theory challenges some of our most basic intuitions about reality. The idea that we might be living in a universe with hidden dimensions, that our familiar three-dimensional space might be just a shadow of a higher-dimensional reality, forces us to reconsider what we mean by "real" and "physical."</p>
             <p>The landscape of possible universes raises profound questions about our place in the cosmos. If there are indeed 10^500 different possible universes, and we find ourselves in one of the tiny fraction that can support life, what does this tell us about the nature of existence, consciousness, and meaning?</p>
             <p>String theory has also influenced how scientists think about the relationship between mathematics and physical reality. The theory suggests that abstract mathematical structures might not just describe reality—they might actually constitute reality at its deepest level.</p>
 
-            <h3>The Road Ahead: Future Prospects and Challenges</h3>
+            <h2>The Road Ahead: Future Prospects and Challenges</h2>
             <p>As we look toward the future of string theory, several major challenges and opportunities lie ahead.</p>
             <p><strong>Mathematical Development:</strong> String theory is still a work in progress mathematically. Many fundamental questions remain unanswered, and new mathematical tools continue to be developed to address them. The theory has already led to important developments in pure mathematics, and this cross-pollination between physics and mathematics is likely to continue.</p>
             <p><strong>Computational Approaches:</strong> As computational power continues to grow, string theorists are increasingly able to explore complex mathematical structures that were previously inaccessible. Computer simulations might help us understand the implications of different compactifications and make more precise predictions about observable phenomena.</p>
@@ -182,20 +138,20 @@
             <p><strong>Quantum Information:</strong> Recent developments have revealed unexpected connections between string theory and quantum information theory. These connections might provide new ways to understand both the fundamental nature of information and the structure of spacetime.</p>
             <p><strong>Experimental Signatures:</strong> While direct tests of string theory remain beyond our current capabilities, theoretical work continues to identify possible indirect tests. Future experiments in particle physics, cosmology, and gravitational wave detection might provide evidence for or against string theory.</p>
 
-            <h3>Conclusion: The Symphony Continues</h3>
+            <h2>Conclusion: The Symphony Continues</h2>
             <p>String theory represents one of the most ambitious intellectual undertakings in human history—an attempt to understand the deepest structures of reality using the most abstract tools of mathematics and theoretical physics. Whether or not it ultimately proves to be correct, the theory has already transformed our understanding of the possible connections between space, time, matter, and energy.</p>
             <p>The journey of exploring string theory has taught us that reality might be far stranger and more beautiful than we ever imagined. It suggests that the universe at its most fundamental level might be a kind of cosmic music, with all the richness and diversity of physical phenomena arising from the different ways that inconceivably tiny strings can vibrate in hidden dimensions of spacetime.</p>
             <p>Even if string theory is eventually superseded by a different theoretical framework, the insights gained from its study will continue to influence physics and mathematics for generations to come. The theory has shown us new ways of thinking about unification, symmetry, and the relationship between mathematics and physical reality.</p>
             <p>Perhaps most importantly, string theory reminds us that the human mind is capable of contemplating the deepest mysteries of existence. In developing these theories, we're not just learning about the universe—we're discovering something profound about ourselves and our capacity to understand the cosmos of which we are a part.</p>
             <p>The symphony of reality continues to play, and string theory represents our best current attempt to read the score. Whether or not we've correctly identified the instruments and understood the harmonies, the music itself remains eternally beautiful, complex, and worthy of our continued efforts to comprehend its magnificent structure.</p>
-        </article>
-    </main>
-
-    <footer>
-        <p>&copy; 2025 Pierre-Alexandre Lévesque Dumais. All rights reserved.</p>
-    </footer>
-  <!-- Google AdSense -->
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXX" crossorigin="anonymous"></script>
+      <a class="back" href="index.html#articles">← All articles</a>
+    </article>
+  </main>
+  <footer class="wrap" lang="en">
+    <span>© 2026 Pierre-Alexandre Lévesque Dumais</span>
+    <a rel="me" href="https://mastodon.social/@paldumais">Mastodon ↗</a>
+    <a rel="me" href="https://www.linkedin.com/in/paldumais/">LinkedIn ↗</a>
+    <a rel="me" href="https://github.com/Paldumais">GitHub ↗</a>
+  </footer>
 </body>
 </html>
-

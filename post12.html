@@ -1,65 +1,49 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Investigating HDR Detection Failure on Fedora KDE with an ASUS OLED Panel - The Digital Canvas of Paldumais</title>
-
-    <!-- Metadata for SEO -->
-    <meta name="description" content="My investigation into HDR detection problems on Fedora KDE with an ASUS OLED laptop. EDID reports HDR correctly, but KWin reports HDR incapable.">
-
-    <meta name="author" content="Pierre-Alexandre Lévesque Dumais">
-
-    <link rel="canonical" href="https://blog.pald.me/post12.html">
-
-    <!-- Open Graph -->
-    <meta property="og:title" content="Investigating HDR Detection Failure on Fedora KDE with an ASUS OLED Panel">
-    <meta property="og:description" content="A technical investigation into EDID, DRM, AMDGPU, and KWin HDR detection on Fedora KDE.">
-    <meta property="og:type" content="article">
-    <meta property="og:url" content="https://blog.pald.me/post12.html">
-    <meta property="og:site_name" content="The Digital Canvas of Paldumais">
-
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Investigating HDR Detection Failure on Fedora KDE with an ASUS OLED Panel — The Digital Canvas of Paldumais</title>
+  <meta name="author" content="Pierre-Alexandre Lévesque Dumais">
+  <meta name="description" content="My investigation into HDR detection problems on Fedora KDE with an ASUS OLED laptop. EDID reports HDR correctly, but KWin reports HDR incapable.">
+  <link rel="canonical" href="https://blog.pald.me/post12.html">
+  <meta property="og:title" content="Investigating HDR Detection Failure on Fedora KDE with an ASUS OLED Panel">
+  <meta property="og:description" content="My investigation into HDR detection problems on Fedora KDE with an ASUS OLED laptop. EDID reports HDR correctly, but KWin reports HDR incapable.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://blog.pald.me/post12.html">
+  <meta property="og:site_name" content="The Digital Canvas of Paldumais">
+  <meta property="og:image" content="https://blog.pald.me/preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@paldumais">
+  <link rel="icon" href="assets/logo.svg">
+  <script src="blog.js"></script>
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-
-<header>
-
-<h1>The Digital Canvas of Paldumais</h1>
-
-<nav aria-label="Main navigation">
-<a href="index.html">Home</a>
-<a href="about.html">About</a>
-<a href="https://terminal.pald.me/">Fun Terminal</a>
-<a href="https://terminal.pald.me/codebeat/">CodeBeat</a>
-<a href="https://terminal.pald.me/impossible-bird-game/">Impossible Bird Game</a>
-</nav>
-
-<div class="social-links">
-<a rel="me" href="https://mastodon.social/@paldumais">Mastodon</a>
-<a rel="me" href="https://www.linkedin.com/in/paldumais/">LinkedIn</a>
-</div>
-
-</header>
-
-
-<main id="main-content" class="container">
-
-<article class="full-post">
-
-
-<h2>Investigating HDR Detection Failure on Fedora KDE with an ASUS OLED Panel</h2>
-
-<p class="post-meta">
-Published on <time datetime="2026-07-19">July 19, 2026</time>
-</p>
-
-
-<p>
+  <a class="skip" href="#main-content">Skip to content</a>
+  <header lang="en">
+    <nav class="wrap" aria-label="Main">
+      <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="32" height="32">Paldumais</a>
+      <a href="index.html#articles">Articles</a>
+      <a href="about.html">About</a>
+      <details>
+        <summary>Projects <svg class="down" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div>
+          <a href="https://terminal.pald.me/">Fun Terminal ↗</a>
+          <a href="https://terminal.pald.me/codebeat/">CodeBeat ↗</a>
+          <a href="https://terminal.pald.me/impossible-bird-game/">Impossible Bird Game ↗</a>
+        </div>
+      </details>
+      <button hidden id="theme" aria-label="Light mode"><svg class="sun" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 12a5 5 0 1 0 10 0a5 5 0 1 0-10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg><svg class="moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 14A9 9 0 0 1 10 3a9.5 9.5 0 1 0 11 11Z"/></svg></button>
+    </nav>
+  </header>
+  <main id="main-content">
+    <article class="prose terminal-post">
+      <a class="back" href="index.html#articles">← All articles</a>
+      <p class="meta"><b>Linux</b> · <time datetime="2026-07-19">July 19, 2026</time> · 3 min read</p>
+      <h1>Investigating HDR Detection Failure on Fedora KDE with an ASUS OLED Panel</h1>
+      <p class="byline">By Pierre-Alexandre Lévesque Dumais</p>
+      <p>
 After installing Fedora 44 KDE on my ASUS Vivobook S14 OLED, one of the first things I wanted to test was HDR support.
 </p>
 
@@ -101,7 +85,7 @@ At first, I suspected that Fedora was not reading the display capabilities corre
 
 
 
-<h3>Checking the EDID Information</h3>
+<h2>Checking the EDID Information</h2>
 
 <p>
 The first step was checking whether the kernel could read the display EDID.
@@ -183,7 +167,7 @@ From the EDID perspective, everything looked correct.
 </p>
 
 
-<h3>The Problem Appears Between DRM and KWin</h3>
+<h2>The Problem Appears Between DRM and KWin</h2>
 
 
 <p>
@@ -261,7 +245,7 @@ HDR disabled
 
 
 
-<h3>Why This Matters for Developers</h3>
+<h2>Why This Matters for Developers</h2>
 
 
 <p>
@@ -301,7 +285,7 @@ KDE Bug 499673 - HDR detection issues
 </p>
 
 
-<h3>Testing a Workaround</h3>
+<h2>Testing a Workaround</h2>
 
 
 <p>
@@ -360,7 +344,7 @@ then the problem is most likely detection rather than missing hardware support.
 
 
 
-<h3>Making the Workaround Permanent</h3>
+<h2>Making the Workaround Permanent</h2>
 
 
 <p>
@@ -389,7 +373,7 @@ Then reboot.
 
 
 
-<h3>ICC Profile vs EDID</h3>
+<h2>ICC Profile vs EDID</h2>
 
 
 <p>
@@ -436,7 +420,7 @@ The ICC profile improves SDR accuracy, but it does not enable HDR.
 
 
 
-<h3>Conclusion</h3>
+<h2>Conclusion</h2>
 
 
 <p>
@@ -477,21 +461,14 @@ For developers investigating similar bugs, the important information is:
 <p>
 Hopefully this helps other users with modern OLED laptops, and hopefully it provides useful information for improving HDR support in KDE Plasma.
 </p>
-
-
-</article>
-
-</main>
-
-
-<footer>
-
-<p>
-&copy; 2026 Pierre-Alexandre Lévesque Dumais. All rights reserved.
-</p>
-
-</footer>
-
-
+      <a class="back" href="index.html#articles">← All articles</a>
+    </article>
+  </main>
+  <footer class="wrap" lang="en">
+    <span>© 2026 Pierre-Alexandre Lévesque Dumais</span>
+    <a rel="me" href="https://mastodon.social/@paldumais">Mastodon ↗</a>
+    <a rel="me" href="https://www.linkedin.com/in/paldumais/">LinkedIn ↗</a>
+    <a rel="me" href="https://github.com/Paldumais">GitHub ↗</a>
+  </footer>
 </body>
 </html>

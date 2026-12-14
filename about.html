@@ -1,218 +1,46 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About Me - The Digital Canvas of Paldumais</title>
-    
-    <!-- Metadata for SEO -->
-    <meta name="description" content="About Pierre-Alexandre Lévesque Dumais - Creator, Technologist, and Digital Explorer.">
-    <meta name="author" content="Pierre-Alexandre Lévesque Dumais">
-    
-    <!-- Canonical URL -->
-    <link rel="canonical" href="https://blog.pald.me/about.html">
-    
-    <!-- Open Graph -->
-    <meta property="og:title" content="About Me - The Digital Canvas of Paldumais">
-    <meta property="og:description" content="About Pierre-Alexandre Lévesque Dumais - Creator, Technologist, and Digital Explorer.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://blog.pald.me/about.html">
-    <meta property="og:site_name" content="The Digital Canvas of Paldumais">
-    
-    <!-- Preconnect hints for performance -->
-    <link rel="preconnect" href="https://www.googletagmanager.com">
-    <link rel="preconnect" href="https://www.google-analytics.com">
-    <link rel="preconnect" href="https://pagead2.googlesyndication.com">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-    
-    <!-- Google Analytics (GA4) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-XXXXXXXXXX');
-    </script>
-    
-    <style>
-        /* About page specific styles */
-        .terminal-window {
-            background: var(--surface);
-            border: 2px solid var(--border);
-            border-radius: var(--radius);
-            box-shadow: var(--shadow-lg);
-            margin-bottom: var(--space-2xl);
-            overflow: hidden;
-        }
-
-        .terminal-header {
-            background: var(--bg);
-            padding: var(--space-sm) var(--space-md);
-            display: flex;
-            align-items: center;
-            gap: var(--space-sm);
-            border-bottom: 1px solid var(--border);
-        }
-
-        .terminal-button {
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            display: inline-block;
-        }
-
-        .btn-close { background: #ff5f56; }
-        .btn-minimize { background: #ffbd2e; }
-        .btn-maximize { background: #27c93f; }
-
-        .terminal-title {
-            margin-left: var(--space-md);
-            color: var(--text-dim);
-            font-size: 0.85rem;
-        }
-
-        .terminal-body {
-            padding: var(--space-2xl);
-        }
-
-        .command-line {
-            margin-bottom: var(--space-md);
-        }
-
-        .prompt {
-            color: var(--accent);
-            font-weight: 700;
-        }
-
-        .prompt::before {
-            content: '> ';
-        }
-
-        .command {
-            color: var(--accent-alt);
-        }
-
-        .output {
-            color: var(--text-muted);
-            padding-left: var(--space-2xl);
-            margin-top: var(--space-sm);
-            line-height: 1.8;
-        }
-
-        .output.highlight {
-            color: var(--accent);
-        }
-
-        .ascii-art {
-            color: var(--accent);
-            white-space: pre;
-            font-size: 0.7rem;
-            line-height: 1.2;
-            margin: var(--space-md) 0;
-            text-align: center;
-        }
-
-        .stat-line {
-            display: flex;
-            justify-content: space-between;
-            padding: var(--space-sm) 0;
-            border-bottom: 1px dashed var(--border);
-        }
-
-        .stat-label {
-            color: var(--accent-alt);
-        }
-
-        .stat-value {
-            color: var(--accent);
-            font-weight: 700;
-        }
-
-        .section-header {
-            color: var(--accent);
-            font-size: 1.2rem;
-            font-weight: 700;
-            margin: var(--space-xl) 0 var(--space-md) 0;
-            padding-bottom: var(--space-sm);
-            border-bottom: 1px solid var(--border);
-        }
-
-        .section-header::before {
-            content: '## ';
-        }
-
-        .tag-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: var(--space-md);
-            padding-left: var(--space-2xl);
-            margin-top: var(--space-sm);
-        }
-
-        .tag {
-            color: var(--bg);
-            background: var(--accent);
-            padding: 0.3rem 0.8rem;
-            border-radius: var(--radius);
-            font-size: 0.85rem;
-            font-weight: 700;
-            transition: var(--transition);
-            cursor: pointer;
-        }
-
-        .tag:hover {
-            background: var(--accent-hover);
-            box-shadow: var(--shadow-md);
-        }
-
-        .cursor {
-            display: inline-block;
-            width: 10px;
-            height: 18px;
-            background: var(--accent);
-            animation: blink 1s infinite;
-            margin-left: 5px;
-        }
-
-        @media (max-width: 768px) {
-            .ascii-art {
-                font-size: 0.5rem;
-            }
-
-            .terminal-body {
-                padding: var(--space-lg);
-            }
-
-            .tag-list {
-                padding-left: var(--space-md);
-            }
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About Paldumais — The Digital Canvas of Paldumais</title>
+  <meta name="author" content="Pierre-Alexandre Lévesque Dumais">
+  <meta name="description" content="Get to know Pierre-Alexandre Lévesque Dumais and his experiments with technology and code.">
+  <link rel="canonical" href="https://blog.pald.me/about.html">
+  <meta property="og:title" content="About Paldumais">
+  <meta property="og:description" content="Get to know Pierre-Alexandre Lévesque Dumais and his experiments with technology and code.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://blog.pald.me/about.html">
+  <meta property="og:site_name" content="The Digital Canvas of Paldumais">
+  <meta property="og:image" content="https://blog.pald.me/preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@paldumais">
+  <link rel="icon" href="assets/logo.svg">
+  <script src="blog.js"></script>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- Skip link for accessibility -->
-    <a href="#main-content" class="skip-link">Skip to main content</a>
-    
-    <header>
-        <h1>The Digital Canvas of Paldumais</h1>
-        <nav aria-label="Main navigation">
-            <a href="index.html">Home</a>
-            <a href="about.html" aria-current="page">About</a>
-            <a href="https://terminal.pald.me/">Fun Terminal</a>
-            <a href="https://terminal.pald.me/codebeat/">CodeBeat</a>
-            <a href="https://terminal.pald.me/impossible-bird-game/">Impossible Bird Game</a>
-        </nav>
-        <div class="social-links">
-            <a rel="me" href="https://mastodon.social/@paldumais" aria-label="Follow on Mastodon">Mastodon</a>
-            <a rel="me" href="https://www.linkedin.com/in/paldumais/" aria-label="Connect on LinkedIn">LinkedIn</a>
+  <a class="skip" href="#main-content">Skip to content</a>
+  <header lang="en">
+    <nav class="wrap" aria-label="Main">
+      <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="32" height="32">Paldumais</a>
+      <a href="index.html#articles">Articles</a>
+      <a href="about.html" aria-current="page">About</a>
+      <details>
+        <summary>Projects <svg class="down" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div>
+          <a href="https://terminal.pald.me/">Fun Terminal ↗</a>
+          <a href="https://terminal.pald.me/codebeat/">CodeBeat ↗</a>
+          <a href="https://terminal.pald.me/impossible-bird-game/">Impossible Bird Game ↗</a>
         </div>
-    </header>
-
-    <main id="main-content" class="container">
-        <div class="terminal-window">
+      </details>
+      <button hidden id="theme" aria-label="Light mode"><svg class="sun" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 12a5 5 0 1 0 10 0a5 5 0 1 0-10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg><svg class="moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 14A9 9 0 0 1 10 3a9.5 9.5 0 1 0 11 11Z"/></svg></button>
+    </nav>
+  </header>
+  <main id="main-content">
+    <div class="prose">
+      <h1>About Paldumais</h1>
+      <div class="terminal-window">
             <div class="terminal-header">
                 <span class="terminal-button btn-close"></span>
                 <span class="terminal-button btn-minimize"></span>
@@ -225,7 +53,7 @@
                     <span class="command">cat about.txt</span>
                 </div>
 
-                <div class="ascii-art">
+                <div class="ascii-art" aria-hidden="true">
  ____        _     _                       _     
 |  _ \ ___ _| | __| |_   _ _ __ ___   __ _(_)___ 
 | |_) / _' | |/ _' | | | | '_ ' _ \ / _' | / __|
@@ -234,21 +62,19 @@
                 </div>
 
                 <div class="output">
-                    <strong style="color: #00ff41;">NAME</strong><br>
+                    <strong>NAME</strong><br>
                     Pierre-Alexandre Lévesque Dumais
                 </div>
 
                 <div class="output">
-                    <strong style="color: #00ff41;">ROLE</strong><br>
+                    <strong>ROLE</strong><br>
                     Creator • Technologist • Digital Explorer
                 </div>
 
                 <div class="output">
-                    <strong style="color: #00ff41;">DESCRIPTION</strong><br>
-                    Welcome to my digital terminal. I exist at the intersection of<br>
-                    creativity and code, constantly exploring new frontiers in tech.<br>
-                    This space documents my journey through the matrix of innovation,<br>
-                    sharing experiments, discoveries, and the occasional breakthrough.
+                    <strong>DESCRIPTION</strong><br>
+                    Welcome to my digital terminal. I exist at the intersection of creativity and code, constantly exploring new frontiers in tech.<br>
+                    This space documents my journey through the matrix of innovation, sharing experiments, discoveries, and the occasional breakthrough.
                 </div>
 
                 <div class="section-header">SYSTEM_STATS</div>
@@ -270,7 +96,7 @@
                     <span class="stat-value">24/7/365</span>
                 </div>
 
-                <div class="command-line" style="margin-top: 2rem;">
+                <div class="command-line">
                     <span class="prompt">paldumais@system</span>
                     <span class="command">ls -la interests/</span>
                 </div>
@@ -286,7 +112,7 @@
                     <span class="tag">/experimental-projects</span>
                 </div>
 
-                <div class="command-line" style="margin-top: 2rem;">
+                <div class="command-line">
                     <span class="prompt">paldumais@system</span>
                     <span class="command">echo $PHILOSOPHY</span>
                 </div>
@@ -297,19 +123,19 @@
                     One crazy idea at a time."
                 </div>
 
-                <div class="command-line" style="margin-top: 2rem;">
+                <div class="command-line">
                     <span class="prompt">paldumais@system</span>
                     <span class="cursor"></span>
                 </div>
             </div>
         </div>
-    </main>
-
-    <footer>
-        <p>&copy; 2025 Pierre-Alexandre Lévesque Dumais. All rights reserved.</p>
-    </footer>
-    
-    <!-- Google AdSense -->
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXX" crossorigin="anonymous"></script>
+    </div>
+  </main>
+  <footer class="wrap" lang="en">
+    <span>© 2026 Pierre-Alexandre Lévesque Dumais</span>
+    <a rel="me" href="https://mastodon.social/@paldumais">Mastodon ↗</a>
+    <a rel="me" href="https://www.linkedin.com/in/paldumais/">LinkedIn ↗</a>
+    <a rel="me" href="https://github.com/Paldumais">GitHub ↗</a>
+  </footer>
 </body>
 </html>
